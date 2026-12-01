@@ -270,7 +270,7 @@ must bind the flag instead of inheriting the buffer's value."
                    '(("a.2" . "a.2.1"))))
         (fetches 0))
     (cl-letf (((symbol-function 'bruvtab--snapshot)
-               (lambda () (cl-incf fetches) snapshot)))
+               (lambda () (incf fetches) snapshot)))
       (bruvtab-test--with-firefox-buffer "Page — Mozilla Firefox"
         (should (equal (bruvtab-url-for-buffer (current-buffer) snapshot)
                        "https://example.com"))
@@ -284,7 +284,7 @@ must bind the flag instead of inheriting the buffer's value."
         (fetches 0)
         (messages nil))
     (cl-letf (((symbol-function 'bruvtab--snapshot)
-               (lambda () (cl-incf fetches) snapshot))
+               (lambda () (incf fetches) snapshot))
               ((symbol-function 'message)
                (lambda (fmt &rest args)
                  (push (apply #'format fmt args) messages))))
@@ -294,7 +294,7 @@ must bind the flag instead of inheriting the buffer's value."
         (should (equal (car messages) "https://example.com"))))
     (setq fetches 0)
     (cl-letf (((symbol-function 'bruvtab--snapshot)
-               (lambda () (cl-incf fetches) snapshot)))
+               (lambda () (incf fetches) snapshot)))
       (bruvtab-test--with-firefox-buffer "Some unmatched title — Mozilla Firefox"
         (bruvtab-show-url)
         (should (= fetches 1))))))
@@ -303,7 +303,7 @@ must bind the flag instead of inheriting the buffer's value."
   "A non-Firefox buffer errors before the mediator is probed."
   (let ((fetches 0))
     (cl-letf (((symbol-function 'bruvtab--snapshot)
-               (lambda () (cl-incf fetches) nil)))
+               (lambda () (incf fetches) nil)))
       (with-temp-buffer
         (setq-local exwm-class-name "Emacs")
         (should-error (bruvtab-show-url) :type 'user-error))

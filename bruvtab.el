@@ -507,7 +507,7 @@ ACTIVE and TABS-BY-ID may be supplied to avoid refetching."
         (when tab
           (let ((title (bruvtab--normalize-title (cdr (assq 'title tab)))))
             (when (and (stringp title)
-                       (not (gethash title result)))
+                       (not (hash-table-contains-p title result)))
               (puthash title window-id result))))))))
 
 (defun bruvtab--window-id-by-title (buffer &optional snapshot)
